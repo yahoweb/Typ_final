@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Film</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* 페이지 안에서만 필요한 추가 스타일 */
+    .film-page-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .film-frame-big {
+      width: min(1080px, 100%);
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 55%), rgba(10,10,10,.4);
+      border: 1px solid rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: 0 0 120px rgba(0,0,0,.45);
+    }
+
+    .film-frame-big video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* 살짝 필름 구멍 느낌 */
+    .film-frame-big::before,
+    .film-frame-big::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* 작은 안내 */
+    .film-hint {
+      font-family: 'Pitch', sans-serif;
+      font-size: .7rem;
+      opacity: .4;
+    }
+
+    @media (max-width: 720px) {
+      .film-frame-big { padding: .5rem; border-radius: 10px; }
+      .film-frame-big video { border-radius: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 공통 앱바 -->
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette System</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <button class="nav-btn" data-link="./index.html">Title</button>
+      <button class="nav-btn" data-link="./selection.html">Select</button>
+      <button class="nav-btn" data-link="./music.html">Music</button>
+      <button class="nav-btn" data-link="./film.html">Film</button>
+      <button class="nav-btn" data-link="./still.html">Stills</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Film</h1>
+
+    <div class="film-page-wrap">
+      <div class="film-frame-big">
+        <!-- 여기 src만 네 파일로 바꿔 -->
+        <video id="filmPlayer" src="./oldboy_1.mp4" controls playsinline></video>
+      </div>
+      <p class="film-hint">Oldboy clip — full screen recommended.</p>
+    </div>
+  </main>
+
+  <script>
+    // 공통 페이지 전환
+    document.querySelectorAll('[data-link]').forEach(el => {
+      el.addEventListener('click', () => {
+        const to = el.dataset.link;
+        if (!to) return;
+        document.body.animate(
+          [
+            { filter: 'brightness(1)', transform: 'scale(1)' },
+            { filter: 'brightness(0)', transform: 'scale(.985)' }
+          ],
+          { duration: 200, easing: 'ease-out' }
+        );
+        setTimeout(() => location.href = to, 180);
+      });
+    });
+  </script>
+</body>
+</html>
